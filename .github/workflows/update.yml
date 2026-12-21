@@ -42,6 +42,12 @@ jobs:
           FANTRAX_COOKIE: ${{ secrets.FANTRAX_COOKIE }}
         run: python3 -I scripts/fetch_logos.py data/logos.json
 
+      - name: Fetch bench stats from Fantrax
+        continue-on-error: true   # bench stats are extra; never block the stats update
+        env:
+          FANTRAX_COOKIE: ${{ secrets.FANTRAX_COOKIE }}
+        run: python3 -I scripts/fetch_bench.py data/bench.json
+
       - name: Build data.js
         run: python3 -I scripts/build_data.py
 
@@ -49,7 +55,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/weekly_stats.json data/logos.json data/periods.json data/gp_limits.json data/update_status.json data.js
+          git add data/weekly_stats.json data/bench.json data/logos.json data/periods.json data/gp_limits.json data/update_status.json data.js
           if git diff --cached --quiet; then
             echo "No new numbers this time."
           else

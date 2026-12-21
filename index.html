@@ -155,6 +155,21 @@ body #dash-root .wx-pill.sweep { color: var(--orange); }
 body #dash-root .wx-pill.unlucky { color: var(--color-bad); }
 body #dash-root .wx-pill.decided { color: var(--color-warn); }
 body #dash-root .wx-pill.draw { color: var(--color-fg-muted); }
+body #dash-root .wx-pill.could { color: var(--color-ok); }
+body #dash-root .wx-bx-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 12px; }
+body #dash-root .wx-bx-tiles .wx-tile { padding: 10px; gap: 2px; }
+body #dash-root .wx-bx-tiles .wx-tile-k, body #dash-root .wx-bx-tiles .wx-tile-s { font-size: .7rem; }
+body #dash-root .wx-bx-tiles .wx-tile-v { font-family: var(--font-display); font-weight: 500; font-size: 1.4rem; }
+body #dash-root #wx-bench td:nth-child(3), body #dash-root #wx-bench th:nth-child(3) { text-align: left; width: 42%; }
+body #dash-root .wx-bx-nums { display: flex; justify-content: space-between; font-size: .74rem; }
+body #dash-root .wx-bx-split { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: rgba(255,255,255,.05); margin-top: 4px; }
+body #dash-root .wx-bx-split i { display: block; background: var(--ice); }
+body #dash-root .wx-bx-split b { display: block; background: var(--orange); opacity: .85; }
+body #dash-root .wx-bx-flips { margin-top: 12px; font-size: .84rem; line-height: 1.45; }
+body #dash-root .wx-bx-flips p { margin: 0 0 8px; }
+body #dash-root .wx-bx-cat { font-size: .68rem; border-radius: 6px; padding: 1px 6px; margin-left: 4px; background: rgba(95,211,154,.14); color: var(--color-ok); }
+body #dash-root .wx-bx-mut { color: var(--color-fg-muted); }
+body #dash-root .wx-bx-nw { white-space: nowrap; }
 body #dash-root .wx-more { display: flex; justify-content: space-between; align-items: center; gap: 4px 12px; flex-wrap: wrap; }
 body #dash-root .wx-linkbtn { font: inherit; font-size: .85rem; background: none; border: 0; color: var(--ice); cursor: pointer; min-height: 44px; padding: 0; }
 body #dash-root .wx-linkbtn[data-goto] { margin-left: auto; }
@@ -382,7 +397,7 @@ body #dash-root #wx-gplim.wx-all tr.wx-far { display: table-row; }
 (function () {
   var D = window.WINTRIS_DATA || {};
   var store = {};
-  ['teams', 'schedule', 'weekly_stats', 'sample_stats', 'logos', 'periods', 'gp_limits'].forEach(function (id) {
+  ['teams', 'schedule', 'weekly_stats', 'sample_stats', 'logos', 'periods', 'gp_limits', 'bench'].forEach(function (id) {
     var rows = Array.isArray(D[id]) ? D[id] : [];
     store[id] = { status: 'ok', data: rows, rows: rows, columns: rows.length ? Object.keys(rows[0]) : [], refreshing: false, meta: [] };
   });
@@ -628,6 +643,7 @@ body #dash-root .sx-phone { display: none; }
       <div class="wx-help" hidden>
         <div><b>Sóp</b>: leikur sem endaði 9–0.</div>
         <div><b>Óheppni</b>: liðið tapaði þótt það hefði unnið fleiri lið en það tapaði fyrir ef allir hefðu mætt öllum þessa viku.</div>
+        <div><b>Gat unnið</b>: annað liðsval, dag fyrir dag innan leikjahámarksins, hefði snúið leiknum. <b>Bekkur</b>: stig sem varamenn liðanna skoruðu á dögum sem þeir spiluðu. Skiptingarnar sjást undir Liðið mitt → Tímabilið → Bekkurinn.</div>
         <div><b>Réðst á …</b>: einn tæpur flokkur réð úrslitum. Hefði sigurliðið tapað honum hefði leikurinn snúist eða orðið jafntefli. Talan er munurinn í flokknum. Sömu mörk og í tæpum flokkum.</div>
       </div>
       <div class="wx-results" id="wx-results" data-source="results"></div>
@@ -743,6 +759,21 @@ body #dash-root .sx-phone { display: none; }
           </table>
         </div>
         <p class="wx-empty" id="wx-flipt-empty" hidden>Ekkert tap eða jafntefli enn.</p>
+      </div>
+      <div class="wx-card" id="bench-card" hidden>
+        <div class="wx-cardhead"><h3>Bekkurinn</h3><button type="button" class="wx-q" aria-expanded="false" aria-label="Skýring"><span>?</span></button></div>
+        <p class="wx-note">Hvað varamennirnir skoruðu og hvort annað liðsval hefði snúið leiknum.</p>
+        <div class="wx-help" hidden>
+          <div><b>Stig á bekk</b>: stig sem leikmenn á bekknum skoruðu á dögum sem þeir spiluðu. Hrá tala, ekki það sem liðið hefði grætt. <b>Ónotaðir</b>: leikir undir hámarki vikunnar sem liðið nýtti ekki.</div>
+          <div><b>Hefði</b>: bestu úrslit sem fundust með því að skipta varamanni inn, dag fyrir dag. Varamaður fer annaðhvort í laust sæti (byrjunarmaður án leiks þann dag) eða í stað byrjunarmanns sem spilaði sama dag, og þá dettur allur leikur þess byrjunarmanns út. Stöðurnar í byrjunarliðinu og leikjahámark vikunnar gilda eins og í Fantrax og allir 9 flokkarnir eru reiknaðir upp á nýtt gegn raunverulegum tölum mótherjans. Sýndar eru fæstu skiptingarnar sem dugðu.</div>
+          <div>Fantrax gefur aðeins FG% og FT% fyrir hvern leik, svo skotin eru reiknuð út frá stigum, þristum og vítum dagsins. Þar sem liðið hitti ekki úr neinu skoti er tilraunum skipt eftir FG% liðsins í vikunni.</div>
+        </div>
+        <div class="wx-bx-tiles" id="wx-bench-tiles" data-source="bench"></div>
+        <table class="wx-t" id="wx-bench" data-source="bench" data-row-key="key">
+          <thead><tr><th>Vika</th><th>Úrslit</th><th>PTS virkir / bekkur</th><th>Hefði</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="wx-bx-flips" id="wx-bench-flips"></div>
       </div>
       <div class="wx-tiles" id="wx-tiles-extra" data-source="form trophies"></div>
     </div>
@@ -987,6 +1018,7 @@ body #dash-root .sx-phone { display: none; }
         <button type="button" data-jump="ex-spjald">Vikuspjaldið</button>
         <button type="button" data-jump="ex-skapur">Verðlaunaskápurinn</button>
         <button type="button" data-jump="ex-leikir">Leikir og hámark</button>
+        <button type="button" data-jump="ex-bekkur">Bekkurinn</button>
         <button type="button" data-jump="ex-uppfaersla">Uppfærslur</button>
         <button type="button" data-jump="ex-annad">Annað</button>
       </nav>
@@ -1082,6 +1114,14 @@ body #dash-root .sx-phone { display: none; }
         <p>Hver vika hefur hámark og lágmark leikja (GP) úr Fantrax, oftast 28 en færri í styttri vikum eins og 1. viku og stjörnuleikjavikunni. Lið sem er komið í hámarkið í byrjun dags fær engar tölur fyrir vikuna og tapar henni. Lið undir lágmarkinu í lok viku tapar meðaltalsflokkunum.</p>
         <p>Leikir hvers liðs sjást á úrslitum vikunnar og í leiknum á Liðið mitt (myndin), og hámark allra vikna undir Liðið mitt → Framundan, þar sem líka sést hve marga leiki liðið skildi eftir ónotaða hverja viku.</p>
         <div class="wx-more"><button type="button" class="wx-linkbtn" data-goto="lid" data-goseg="framundan">Liðið mitt → Framundan</button></div>
+      </article>
+
+      <article class="wx-card" id="ex-bekkur">
+        <h3>Bekkurinn og „gat unnið“</h3>
+        <p>Fantrax skráir hvaða leikmenn voru í byrjunarliðinu og hverjir á bekknum hvern dag. <b>Bekkur</b> á úrslitum vikunnar og <b>Stig á bekk</b> eru stigin sem varamennirnir skoruðu á dögum sem þeir spiluðu. Það er hrá tala: til að koma varamanni inn hefði þurft að taka annan út.</p>
+        <p><b>Gat unnið</b> reiknar það rétt. Byrjað er á raunverulega liðinu og varamönnum skipt inn einum í einu, dag fyrir dag. Varamaður fer annaðhvort í laust sæti (byrjunarmaður sem átti ekki leik þann dag) eða í stað byrjunarmanns sem spilaði sama dag, og þá dettur allur leikur hans út. Stöðurnar í byrjunarliðinu og leikjahámark vikunnar gilda eins og í Fantrax, og allir 9 flokkarnir eru reiknaðir upp á nýtt gegn raunverulegum tölum mótherjans. Sýndar eru fæstu skiptingarnar sem dugðu til að snúa tapi í sigur (eða í jafntefli).</p>
+        <p>Undir Liðið mitt → Tímabilið sýnir <b>Bekkurinn</b> hverja viku og nákvæmlega hvaða skiptingar hefðu dugað.</p>
+        <div class="wx-more"><button type="button" class="wx-linkbtn" data-goto="lid" data-goseg="timabil">Liðið mitt → Tímabilið</button></div>
       </article>
 
       <article class="wx-card" id="ex-uppfaersla">
@@ -1871,6 +1911,18 @@ dash.calc('league', {
     });
   },
 });
+dash.calc('bench', {
+  // Bench stats per team per week from scripts/fetch_bench.py (real weeks only): what benched
+  // players scored on days they played, and `flip`, the fewest lineup moves that would have
+  // turned a loss or draw into a win (or a loss into a draw). The search runs in Python.
+  inputs: ['bench', 'teams', 'weekly_stats'],
+  fn: (bench, teams, weekly_stats) => {
+    if (!weekly_stats.length) return [];
+    const short = Object.fromEntries(teams.map((t) => [t.teamId, t.short]));
+    return bench.map((r) => ({ ...r, key: `${r.week}|${r.teamId}`, team: short[r.teamId] || r.teamId, opp: short[r.oppId] || r.oppId }));
+  },
+});
+
 dash.calc('week_dates', {
   title: 'Dagsetningar vikna',
   description: 'Fyrsti og síðasti leikdagur hverrar viku (bandarískur tími), úr leikvikum Fantrax. Fantrax lokar vikunni á mánudegi, svo síðasti leikdagurinn er sunnudagurinn á undan.',
@@ -1909,6 +1961,14 @@ dash.calc('week_dates', {
   const fMargin = (c, v) => (c === 'FGP' || c === 'FTP' ? fDec1(v * 100) + ' pp' : fNum(v));
   const LIM = { PTS: 10, REB: 5, AST: 3, ST: 1, BLK: 1, TPM: 2, TO: 2, FGP: 0.005, FTP: 0.01 };
   const MON = ['jan.', 'feb.', 'mars', 'apr.', 'maí', 'jún.', 'júl.', 'ágú.', 'sep.', 'okt.', 'nóv.', 'des.'];
+  const DOW = ['sun.', 'mán.', 'þri.', 'mið.', 'fim.', 'fös.', 'lau.'];
+  // "fim. 10. des." from "2026-12-10"
+  const fDay = (iso) => { const d = new Date(iso + 'T12:00:00Z'); return `${DOW[d.getUTCDay()]} ${d.getUTCDate()}. ${MON[d.getUTCMonth()]}`; };
+  const LABEL9 = { PTS: 'PTS', REB: 'REB', AST: 'AST', ST: 'ST', BLK: 'BLK', TPM: '3PTM', TO: 'TO', FGP: 'FG%', FTP: 'FT%' };
+  const fWlt = (r) => (r[2] ? `${r[0]}–${r[1]}–${r[2]}` : `${r[0]}–${r[1]}`);
+  const benchLine = (g) => `${g.PTS} PTS · ${g.REB} REB · ${g.AST} AST`;
+  // one text per lineup move: "Jamal Murray inn fyrir Neemias Queta sun. 22. nóv. (45 PTS · 5 REB · 7 AST)"
+  const benchMoves = (flip) => flip.moves.map((m) => `${m.in.name} inn${m.out ? ` fyrir ${m.out.name}` : ''} ${fDay(m.in.day)} (${benchLine(m.in)})`);
   // "20.–25. okt." or "26. okt.–1. nóv."; empty when the dates aren't known
   const weekDates = (w) => {
     const r = dash.data('week_dates').data.find((x) => x.week === w); if (!r) return '';
@@ -2179,6 +2239,20 @@ dash.calc('week_dates', {
       if (r.awayGp != null && r.homeGp != null) { const l = gpLim(w); bits.push(`Leikir ${r.awayGp}–${r.homeGp}` + (l && l.max != null ? ` · hámark ${l.max}` : '')); }
       if (bits.length) { const g = document.createElement('span'); g.className = 'wx-rc-gp'; g.textContent = bits.join(' · '); meta.appendChild(g); }
       if (meta.childNodes.length) card.appendChild(meta);
+      const bench = dash.data('bench').data;
+      const ba = bench.find((b) => b.week === w && b.teamId === r.awayId), bh = bench.find((b) => b.week === w && b.teamId === r.homeId);
+      if (ba && bh) {
+        const m2 = document.createElement('div'); m2.className = 'wx-rc-meta';
+        for (const b of [ba, bh]) {
+          if (!b.flip) continue;
+          const p = document.createElement('span'); p.className = 'wx-pill could';
+          p.textContent = `${b.team} gat ${b.flip.to === 'W' ? 'unnið' : 'náð jafntefli'} ${fWlt(b.flip.wlt)}`;
+          p.title = benchMoves(b.flip).join('\n'); m2.appendChild(p);
+        }
+        const g = document.createElement('span'); g.className = 'wx-rc-gp'; g.textContent = `Bekkur ${fNum(ba.bench.PTS)}–${fNum(bh.bench.PTS)} stig`;
+        g.title = 'Stig sem varamenn liðanna skoruðu á dögum sem þeir spiluðu'; m2.appendChild(g);
+        card.appendChild(m2);
+      }
       box.appendChild(card);
     }
   }
@@ -2595,6 +2669,7 @@ dash.calc('week_dates', {
     drawPuntValue(id);
     drawNextOpp(id, upcoming);
     drawFlipTable(id);
+    drawBench(id);
     if (active === 'lid') drawOddsHist(id);
 
     const tb = root.querySelector('#wx-tw tbody'); tb.replaceChildren();
@@ -2849,6 +2924,58 @@ dash.calc('week_dates', {
       const pill = document.createElement('span'); pill.className = 'wx-res ' + (r.res === 0 ? 'L' : 'T'); pill.textContent = r.score;
       [r.week, withLogo(r.oppId, r.opp, 18, r.week), pill, r.text].forEach((v) => { const td = document.createElement('td'); if (v instanceof Node) td.appendChild(v); else td.textContent = v; tr.appendChild(td); });
       tb.appendChild(tr);
+    }
+  }
+
+  function drawBench(id) {
+    const card = root.querySelector('#bench-card');
+    const all = dash.data('bench').data;
+    const rows = all.filter((r) => r.teamId === id).sort((a, b) => a.week - b.week);
+    card.hidden = !rows.length; if (!rows.length) return;
+    const res = Object.fromEntries(dash.data('team_week').data.filter((r) => r.teamId === id).map((r) => [r.week, r]));
+    const stat = Object.fromEntries(dash.data('stats').data.filter((r) => r.teamId === id).map((r) => [r.week, r]));
+    const tot = {}; all.forEach((r) => { tot[r.teamId] = (tot[r.teamId] || 0) + r.bench.PTS; });
+    const rank = Object.entries(tot).sort((a, b) => b[1] - a[1]).findIndex((x) => x[0] === id) + 1;
+    const unused = rows.reduce((n, r) => n + (r.max != null ? Math.max(0, r.max - r.gp) : 0), 0);
+    const notWon = rows.filter((r) => res[r.week] && res[r.week].res !== 1).length;
+    const flips = rows.filter((r) => r.flip);
+    const tiles = root.querySelector('#wx-bench-tiles'); tiles.replaceChildren();
+    const tile = (k, v, sub) => {
+      const d = document.createElement('div'); d.className = 'wx-tile';
+      [['wx-tile-k', k], ['wx-tile-v', v], ['wx-tile-s', sub]].forEach(([c, t]) => { const e = document.createElement('div'); e.className = c; e.textContent = t; d.appendChild(e); });
+      tiles.appendChild(d);
+    };
+    tile('Stig á bekk', fNum(tot[id]), `${rank}. mest af ${Object.keys(tot).length}`);
+    tile('Leikir á bekk', fNum(rows.reduce((n, r) => n + r.benchG, 0)), `${unused} ónotaðir`);
+    tile('Hefði snúið', String(flips.length), `af ${notWon} ${notWon === 1 ? 'tapi/jafntefli' : 'töpum/jöfnum'}`);
+    const tb = root.querySelector('#wx-bench tbody'); tb.replaceChildren();
+    for (const r of rows) {
+      const tr = document.createElement('tr'); tr.dataset.key = r.key;
+      const tw = res[r.week];
+      const wk = document.createElement('td'); wk.append(String(r.week) + ' '); const op = document.createElement('span'); op.className = 'wx-bx-mut'; op.textContent = r.opp; wk.appendChild(op);
+      const rs = document.createElement('td');
+      if (tw) { const p = document.createElement('span'); p.className = 'wx-res ' + (tw.res === 1 ? 'W' : tw.res === 0 ? 'L' : 'T'); p.textContent = `${tw.cw}–${tw.cl}${tw.ct ? '–' + tw.ct : ''}`; rs.appendChild(p); }
+      const sp = document.createElement('td');
+      const ap = stat[r.week] ? stat[r.week].PTS : 0, bp = r.bench.PTS, sum = ap + bp || 1;
+      const nums = document.createElement('div'); nums.className = 'wx-bx-nums';
+      const a1 = document.createElement('span'); a1.textContent = fNum(ap); const b1 = document.createElement('span'); b1.className = 'wx-bx-mut'; b1.textContent = fNum(bp); nums.append(a1, b1);
+      const bar = document.createElement('div'); bar.className = 'wx-bx-split';
+      const i1 = document.createElement('i'); i1.style.width = (100 * ap / sum) + '%'; const i2 = document.createElement('b'); i2.style.width = (100 * bp / sum) + '%'; bar.append(i1, i2);
+      sp.append(nums, bar);
+      const hf = document.createElement('td');
+      if (r.flip) { const p = document.createElement('span'); p.className = 'wx-res W'; p.textContent = fWlt(r.flip.wlt); hf.appendChild(p); } else { hf.className = 'wx-bx-mut'; hf.textContent = '–'; }
+      [wk, rs, sp, hf].forEach((td) => tr.appendChild(td));
+      tb.appendChild(tr);
+    }
+    const box = root.querySelector('#wx-bench-flips'); box.replaceChildren();
+    for (const r of [...flips].reverse()) {
+      const p = document.createElement('p'); const b = document.createElement('b'); b.textContent = `Vika ${r.week}`;
+      const tw = res[r.week];
+      const nw = (t) => { const e = document.createElement('span'); e.className = 'wx-bx-nw'; e.textContent = t; return e; };
+      p.append(b, ` gegn ${r.opp}: `, nw(tw ? `${tw.cw}–${tw.cl}${tw.ct ? '–' + tw.ct : ''}` : ''), ' hefði orðið ', nw(fWlt(r.flip.wlt)));
+      r.flip.cats.filter((c) => c[2] > c[1]).forEach((c) => { const t = document.createElement('span'); t.className = 'wx-bx-cat'; t.textContent = LABEL9[c[0]]; p.appendChild(t); });
+      benchMoves(r.flip).forEach((m) => { p.appendChild(document.createElement('br')); p.append(m); });
+      box.appendChild(p);
     }
   }
 

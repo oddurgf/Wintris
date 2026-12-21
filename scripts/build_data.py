@@ -24,6 +24,8 @@ bundle = {
     "periods": load("periods") if (DATA / "periods.json").exists() else [],
     "gp_limits": load("gp_limits") if (DATA / "gp_limits.json").exists() else [],
     "update_status": load("update_status") if (DATA / "update_status.json").exists() else {},
+    # one row per team per finished week (fetch_bench.py keeps them grouped by week)
+    "bench": [r for rows in load("bench").get("weeks", {}).values() for r in rows] if (DATA / "bench.json").exists() else [],
     "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
 }
 
