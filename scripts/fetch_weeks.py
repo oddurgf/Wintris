@@ -65,9 +65,24 @@ def save_status(week, path, finished, changed):
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"week": week, "runs": runs, "log": log[-80:]}, f, indent=0)
 
+def league_info(periods_path=None):
+    """Fantrax's public league info, or, when that API refuses (since Dec 2026 it wants an
+    API key), the scoring-period dates saved by an earlier run in data/periods.json."""
+    try:
+        info = get(f"https://www.fantrax.com/fxea/general/getLeagueInfo?leagueId={LEAGUE}")
+    except Exception as e:
+        info = {"error": f"{type(e).__name__}: {e}"}
+    if "scoringPeriods" in info:
+        return info, True
+    path = periods_path or os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "periods.json")
+    with open(path, encoding="utf-8") as f:
+        saved = json.load(f)
+    print(f"getLeagueInfo gave no scoringPeriods ({info.get('error')}); using saved {os.path.basename(path)}")
+    return {"scoringPeriods": saved}, False
+
 def finished_weeks(include_current, periods_out=None):
-    info = get(f"https://www.fantrax.com/fxea/general/getLeagueInfo?leagueId={LEAGUE}")
-    if periods_out:
+    info, live = league_info(periods_out)
+    if periods_out and live:
         save_periods(info, periods_out)
     now = datetime.now(timezone.utc)
     out = []
@@ -85,7 +100,7 @@ def roster_period_for_weeks():
     The roster page's `period` is a roster period, not a scoring week: Wintris sets lineups
     daily, so roster period 7 is the first day of week 2. Uses Fantrax's own rosterPeriods
     when they carry dates, else counts days from the season's first day."""
-    info = get(f"https://www.fantrax.com/fxea/general/getLeagueInfo?leagueId={LEAGUE}")
+    info, _ = league_info()
     day = lambda v: str(v)[:10]
     starts = {p["number"]: day(p["startDate"]) for p in info["scoringPeriods"] if p["number"] <= REG_WEEKS}
     rp = info.get("rosterPeriods")
