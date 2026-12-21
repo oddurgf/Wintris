@@ -954,11 +954,11 @@ body #dash-root .sx-phone { display: none; }
     <div class="wx-pane" data-pane="deildin:hjartasar" hidden>
       <div class="wx-card" id="heart-card">
         <div class="wx-cardhead"><h3>Hjartasárateljarinn</h3><button type="button" class="wx-q" aria-expanded="false" aria-label="Skýring"><span>?</span></button></div>
-        <p class="wx-note">Tæpir flokkar í raunverulegum leikjum, allt tímabilið.</p>
-        <div class="wx-help" hidden><div>Nettó er unnir mínus tapaðir. Rauða súlan sýnir hverjir hafa tapað flestum. Mörk tæpra flokka: PTS 10, REB 5, AST 3, ST 1, BLK 1, 3PTM 2, TO 2, FG% 0,5 og FT% 1 prósentustig.</div></div>
+        <p class="wx-note">Tæpir flokkar í raunverulegum leikjum, og töp sem annað liðsval hefði unnið, allt tímabilið.</p>
+        <div class="wx-help" hidden><div>Nettó er unnir mínus tapaðir. <b>Gat unnið</b>: töp og jafntefli sem varamenn hefðu breytt í sigur með mest 3 skiptingum (sjá Liðið mitt → Tímabilið → Bekkurinn). Rauða súlan sýnir hverjir hafa tapað flestum. Mörk tæpra flokka: PTS 10, REB 5, AST 3, ST 1, BLK 1, 3PTM 2, TO 2, FG% 0,5 og FT% 1 prósentustig.</div></div>
         <div class="wx-scroll">
           <table class="wx-t wx-t1 wx-click" id="wx-heart" data-source="heartbreak" data-row-key="teamId">
-            <thead><tr><th data-field="team">Lið</th><th data-field="lost">Tapaðir tæpir</th><th data-field="won">Unnir tæpir</th><th data-field="tied">Jafnir</th><th data-field="net">Nettó</th></tr></thead>
+            <thead><tr><th data-field="team">Lið</th><th data-field="lost">Tapaðir tæpir</th><th data-field="won">Unnir tæpir</th><th class="wx-xs-hide" data-field="tied">Jafnir</th><th data-field="net">Nettó</th><th data-field="benchFlips">Gat unnið</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -1081,7 +1081,8 @@ body #dash-root .sx-phone { display: none; }
       <article class="wx-card" id="ex-hjarta">
         <h3>Tæpir flokkar og hjartasár</h3>
         <a href="img/utskyringar/hjartasar.webp" target="_blank" rel="noopener" aria-label="Opna mynd í fullri stærð"><img class="wx-ex-img" src="img/utskyringar/hjartasar.webp" width="716" height="1150" loading="lazy" alt="Hjartasárateljarinn"></a>
-        <p>Flokkur er tæpur ef hann réðst á þessum mun eða minna: PTS 10, REB 5, AST 3, ST 1, BLK 1, 3PTM 2, TO 2, FG% 0,5 og FT% 1 prósentustig. <b>Hjartasárateljarinn</b> telur tæpa flokka hvers liðs í raunverulegum leikjum allt tímabilið. Nettó er unnir mínus tapaðir.</p>
+        <p>Flokkur er tæpur ef hann réðst á þessum mun eða minna: PTS 10, REB 5, AST 3, ST 1, BLK 1, 3PTM 2, TO 2, FG% 0,5 og FT% 1 prósentustig. <b>Hjartasárateljarinn</b> telur tæpa flokka hvers liðs í raunverulegum leikjum allt tímabilið. Nettó er unnir mínus tapaðir. <b>Gat unnið</b> telur töp og jafntefli sem varamenn liðsins hefðu breytt í sigur (sjá <button type="button" class="wx-linkbtn wx-inline" data-jump="ex-bekkur">Bekkurinn</button>).</p>
+        <p><b>Hjartasár vikunnar</b> fer fyrst til liðs sem tapaði leik sem eigin bekkur hefði unnið, þess sem þurfti fæstar skiptingar (síðan flesta tapaða tæpa flokka). Ef ekkert slíkt tap var fær liðið sem tapaði flestum tæpum flokkum verðlaunin.</p>
         <p>Merkið <b>Réðst á …</b> á úrslitum þýðir að einn tæpur flokkur réð leiknum.</p>
         <div class="wx-more"><button type="button" class="wx-linkbtn" data-goto="deildin" data-goseg="hjartasar">Deildin → Hjartasár</button></div>
       </article>
@@ -1320,11 +1321,13 @@ dash.calc('coinflips', {
 dash.calc('heartbreak', {
   title: 'Hjartasárateljari',
   description: 'Fjöldi tæpra flokka sem hvert lið hefur unnið, tapað og gert jafnt yfir tímabilið.',
-  inputs: ['coinflips', 'teams'],
-  fn: (coinflips, teams) => teams.map((t) => {
+  inputs: ['coinflips', 'teams', 'bench'],
+  fn: (coinflips, teams, bench) => teams.map((t) => {
     const mine = coinflips.filter((r) => r.teamId === t.teamId);
     const won = mine.filter((r) => r.outcome === 'W').length, lost = mine.filter((r) => r.outcome === 'L').length;
-    return { teamId: t.teamId, team: t.name, won, lost, tied: mine.length - won - lost, net: won - lost };
+    // losses and draws a lineup change would have turned into a win (Bekkurinn)
+    const benchFlips = bench.filter((r) => r.teamId === t.teamId && r.flip && r.flip.to === 'W').length;
+    return { teamId: t.teamId, team: t.name, won, lost, tied: mine.length - won - lost, net: won - lost, benchFlips };
   }).sort((a, b) => b.lost - a.lost || a.net - b.net),
 });
 
@@ -1349,9 +1352,9 @@ dash.calc('cat_leaders', {
 
 dash.calc('awards', {
   title: 'Verðlaun vikunnar',
-  description: 'Heppnasti sigurinn, óheppnasta tapið, burst vikunnar, besta allir-við-alla vikan, flestir tapaðir tæpir flokkar, versta allir-við-alla vikan, tap gegn mótherja í stuði, mest undir eigin meðaltali, mesta stökk milli vikna og óvæntasti sigurinn.',
-  inputs: ['team_week', 'coinflips'],
-  fn: (team_week, coinflips) => {
+  description: 'Heppnasti sigurinn, óheppnasta tapið, burst vikunnar, besta allir-við-alla vikan, tap sem eigin bekkur hefði unnið (annars flestir tapaðir tæpir flokkar), versta allir-við-alla vikan, tap gegn mótherja í stuði, mest undir eigin meðaltali, mesta stökk milli vikna og óvæntasti sigurinn.',
+  inputs: ['team_week', 'coinflips', 'bench'],
+  fn: (team_week, coinflips, bench) => {
     const sc = (r) => r.cw + '–' + r.cl + (r.ct ? '–' + r.ct : '');
     const resWord = (r) => (r.res === 1 ? 'sigur' : r.res === 0 ? 'tap' : 'jafntefli');
     const f11 = (pct) => (pct * 11).toFixed(1).replace('.', ',');
@@ -1371,9 +1374,21 @@ dash.calc('awards', {
       add('allir', 'Hefði átt að mæta öllum', best, best && `${best.apW}-${best.apL}-${best.apT} gegn öllum og ${String(best.catPts).replace('.', ',')} af ${best.catMax} flokkum. Raunin: ${resWord(best)} gegn ${best.opp}.`);
       const lostFlips = {};
       for (const f of coinflips.filter((f) => f.week === w && f.outcome === 'L')) (lostFlips[f.teamId] ??= []).push(f.label);
-      const hb = Object.entries(lostFlips).sort((a, b) => b[1].length - a[1].length)[0];
-      const hbRow = hb && rows.find((r) => r.teamId === hb[0]);
-      add('hjarta', 'Hjartasár vikunnar', hbRow, hb && `Tapaði ${hb[1].length} tæpum ${hb[1].length > 1 ? 'flokkum' : 'flokki'}: ${hb[1].join(', ')}.`);
+      // a loss the team's own bench would have won comes first (fewest lineup moves, then most
+      // close categories lost); without one, the team that lost the most close categories
+      const benchLoss = losses.map((r) => ({ r, b: bench.find((x) => x.week === w && x.teamId === r.teamId) }))
+        .filter((x) => x.b && x.b.flip && x.b.flip.to === 'W')
+        .sort((x, y) => x.b.flip.moves.length - y.b.flip.moves.length || (lostFlips[y.r.teamId] || []).length - (lostFlips[x.r.teamId] || []).length)[0];
+      if (benchLoss) {
+        const { r, b } = benchLoss, m = b.flip.moves[0], n = b.flip.moves.length;
+        const cats = [...b.flip.cats].sort((x, y) => (y[2] - y[1]) - (x[2] - x[1])).map((c) => (c[2] > c[1] ? '+' : '−') + ({ TPM: '3PTM', FGP: 'FG%', FTP: 'FT%' }[c[0]] || c[0])).join(' ');
+        const move = `${m.in.name} inn${m.out ? ` fyrir ${m.out.name}` : ''}`;
+        add('hjarta', 'Hjartasár vikunnar', r, `Tapaði ${sc(r)} fyrir ${r.opp} en hefði unnið ${b.flip.wlt[0]}–${b.flip.wlt[1]}${b.flip.wlt[2] ? '–' + b.flip.wlt[2] : ''} ${n === 1 ? `með ${move}` : `með ${n} skiptingum, t.d. ${move}`} (${cats}).`);
+      } else {
+        const hb = Object.entries(lostFlips).sort((a, b) => b[1].length - a[1].length)[0];
+        const hbRow = hb && rows.find((r) => r.teamId === hb[0]);
+        add('hjarta', 'Hjartasár vikunnar', hbRow, hb && `Tapaði ${hb[1].length} tæpum ${hb[1].length > 1 ? 'flokkum' : 'flokki'}: ${hb[1].join(', ')}.`);
+      }
       const worst = [...rows].sort((a, b) => a.apPct - b.apPct || a.catPts - b.catPts)[0];
       add('versta', 'Versta vikan', worst, worst && `${worst.apW}-${worst.apL}-${worst.apT} gegn öllum og ${String(worst.catPts).replace('.', ',')} af ${worst.catMax} flokkum. Raunin: ${resWord(worst)} gegn ${worst.opp}.`);
       // the new awards need history (2 earlier weeks, except Upprisan), only use earlier weeks so they never change later,
@@ -2471,7 +2486,7 @@ dash.calc('week_dates', {
       const td1 = document.createElement('td');
       const bar = document.createElement('span'); bar.className = 'wx-cellbar' + (r.lost === top && top > 0 ? ' on' : ''); bar.style.width = (r.lost / mx) * 4 + 'rem';
       td1.append(bar, String(r.lost)); tr.appendChild(td1);
-      [r.won, r.tied, r.net > 0 ? '+' + r.net : minus(String(r.net))].forEach((v, i) => { const td = document.createElement('td'); td.textContent = v; if (i === 2) td.className = r.net > 0 ? 'wx-pos' : r.net < 0 ? 'wx-neg' : ''; tr.appendChild(td); });
+      [r.won, r.tied, r.net > 0 ? '+' + r.net : minus(String(r.net)), r.benchFlips || '–'].forEach((v, i) => { const td = document.createElement('td'); td.textContent = v; if (i === 1) td.className = 'wx-xs-hide'; if (i === 2) td.className = r.net > 0 ? 'wx-pos' : r.net < 0 ? 'wx-neg' : ''; if (i === 3 && !r.benchFlips) td.className = 'wx-bx-mut'; tr.appendChild(td); });
       tb.appendChild(tr);
     }
   }
