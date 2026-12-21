@@ -162,7 +162,7 @@ body #dash-root .wx-bx-tiles .wx-tile-k, body #dash-root .wx-bx-tiles .wx-tile-s
 body #dash-root .wx-bx-tiles .wx-tile-v { font-family: var(--font-display); font-weight: 500; font-size: 1.4rem; }
 body #dash-root #wx-bench td:nth-child(3), body #dash-root #wx-bench th:nth-child(3) { text-align: left; width: 55%; }
 body #dash-root .wx-bx-strip { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; }
-body #dash-root .wx-bx-head span { font-size: .55rem; text-align: center; letter-spacing: 0; overflow: hidden; }
+body #dash-root .wx-bx-head span { font-size: .5rem; text-align: center; letter-spacing: -.03em; overflow: hidden; }
 body #dash-root .wx-bx-sq { height: 22px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: .6rem; font-weight: 700; color: #fff; }
 body #dash-root .wx-bx-sq.W, body #dash-root .wx-bx-leg i.W { background: color-mix(in srgb, var(--color-ok) 30%, transparent); }
 body #dash-root .wx-bx-sq.L, body #dash-root .wx-bx-leg i.L { background: color-mix(in srgb, var(--color-bad) 25%, transparent); }
@@ -172,8 +172,19 @@ body #dash-root .wx-bx-sq.D, body #dash-root .wx-bx-leg i.D { background: color-
 body #dash-root .wx-bx-leg { font-size: .72rem; color: var(--color-fg-muted); margin: 6px 0 0; }
 body #dash-root .wx-bx-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin: 0 3px 0 8px; }
 body #dash-root .wx-bx-leg i:first-child { margin-left: 0; }
-body #dash-root .wx-bx-flips { margin-top: 12px; font-size: .84rem; line-height: 1.45; }
-body #dash-root .wx-bx-flips p { margin: 0 0 8px; }
+body #dash-root .wx-bx-tipwrap { position: relative; display: inline-flex; }
+body #dash-root .wx-bx-pillbtn { font: inherit; background: transparent; border: 0; padding: 0; margin: 0; min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; color: inherit; }
+body #dash-root .wx-bx-pillbtn:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; border-radius: 999px; }
+body #dash-root .wx-bx-detail { font-size: .82rem; line-height: 1.45; text-align: left; white-space: normal; }
+body #dash-root .wx-rc > .wx-bx-detail { margin: 4px 8px 0; padding: 8px 10px; border-radius: 10px; background: rgba(95,211,154,.06); border: 1px solid color-mix(in srgb, var(--color-ok) 30%, transparent); }
+body #dash-root .wx-bx-detrow td { padding-top: 0; }
+body #dash-root .wx-bx-detrow .wx-bx-detail { padding: 8px 10px; border-radius: 10px; background: rgba(95,211,154,.06); border: 1px solid color-mix(in srgb, var(--color-ok) 30%, transparent); }
+body #dash-root .wx-bx-dh { margin-bottom: 4px; font-weight: 600; }
+body #dash-root .wx-bx-move { margin-top: 2px; }
+body #dash-root .wx-bx-click { cursor: pointer; }
+body #dash-root .wx-bx-tip { display: none; position: absolute; z-index: 20; top: calc(100% - 4px); left: 0; width: min(22rem, 80vw); padding: 10px 12px; border-radius: 10px; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); color: var(--color-fg); font-weight: 400; }
+body #dash-root .wx-bx-tipwrap.right .wx-bx-tip { left: auto; right: 0; }
+@media (hover: hover) { body #dash-root .wx-bx-tipwrap:not(.open):hover .wx-bx-tip { display: block; } }
 body #dash-root .wx-bx-cat { font-size: .68rem; border-radius: 6px; padding: 1px 6px; margin-left: 4px; background: rgba(95,211,154,.14); color: var(--color-ok); }
 body #dash-root .wx-bx-cat.down { background: rgba(255,127,127,.14); color: var(--color-bad); }
 body #dash-root .wx-bx-mut { color: var(--color-fg-muted); }
@@ -770,7 +781,7 @@ body #dash-root .sx-phone { display: none; }
       </div>
       <div class="wx-card" id="bench-card" hidden>
         <div class="wx-cardhead"><h3>Bekkurinn</h3><button type="button" class="wx-q" aria-expanded="false" aria-label="Skýring"><span>?</span></button></div>
-        <p class="wx-note">Hvað varamennirnir skoruðu og hvort annað liðsval hefði snúið leiknum.</p>
+        <p class="wx-note">Flokkarnir hverja viku og hvort annað liðsval hefði snúið leiknum. Ýttu á vikuna til að sjá skiptingarnar.</p>
         <div class="wx-help" hidden>
           <div><b>Reitirnir</b>: flokkarnir 9 í raunverulega leiknum, grænt unnið og rautt tapað. <b>↑</b> merkir flokk sem skiptingarnar hefðu unnið og <b>↓</b> flokk sem þær hefðu tapað; úrslitin í <b>Hefði</b> taka tillit til beggja. <b>Flokkar sem snúast</b>: samtals yfir tímabilið. <b>Ónotaðir</b>: leikir undir hámarki vikunnar sem liðið nýtti ekki.</div>
           <div><b>Hefði</b>: bestu úrslit sem fundust með því að skipta varamanni inn, dag fyrir dag. Varamaður fer annaðhvort í laust sæti (byrjunarmaður án leiks þann dag) eða í stað byrjunarmanns sem spilaði sama dag, og þá dettur allur leikur þess byrjunarmanns út. Stöðurnar í byrjunarliðinu gilda eins og í Fantrax, liðið fær ekki fleiri leiki en hámark vikunnar og allir 9 flokkarnir eru reiknaðir upp á nýtt gegn raunverulegum tölum mótherjans. Mest 3 skiptingar; sýndar eru fæstu skiptingarnar sem dugðu.</div>
@@ -782,7 +793,6 @@ body #dash-root .sx-phone { display: none; }
           <tbody></tbody>
         </table>
         <p class="wx-bx-leg"><i class="W"></i>unnið <i class="L"></i>tapað <i class="F"></i>↑ hefði unnist <i class="D"></i>↓ hefði tapast, með skiptingunum</p>
-        <div class="wx-bx-flips" id="wx-bench-flips"></div>
       </div>
       <div class="wx-tiles" id="wx-tiles-extra" data-source="form trophies"></div>
     </div>
@@ -1977,8 +1987,23 @@ dash.calc('week_dates', {
   const LABEL9 = { PTS: 'PTS', REB: 'REB', AST: 'AST', ST: 'ST', BLK: 'BLK', TPM: '3PTM', TO: 'TO', FGP: 'FG%', FTP: 'FT%' };
   const fWlt = (r) => (r[2] ? `${r[0]}–${r[1]}–${r[2]}` : `${r[0]}–${r[1]}`);
   const benchLine = (g) => `${g.PTS} PTS · ${g.REB} REB · ${g.AST} AST`;
-  // one text per lineup move: "Jamal Murray inn fyrir Neemias Queta sun. 22. nóv. (45 PTS · 5 REB · 7 AST)"
-  const benchMoves = (flip) => flip.moves.map((m) => `${m.in.name} inn${m.out ? ` fyrir ${m.out.name}` : ''} ${fDay(m.in.day)} (${benchLine(m.in)})`);
+  // the "what would have changed" box: category chips (+won / −lost) and one line per lineup move
+  const benchDetail = (flip, tip) => {
+    const d = document.createElement('div'); d.className = 'wx-bx-detail' + (tip ? ' wx-bx-tip' : '');
+    if (tip) d.setAttribute('aria-hidden', 'true');
+    const h = document.createElement('div'); h.className = 'wx-bx-dh';
+    h.append(`${flip.to === 'W' ? 'Hefði unnið' : 'Hefði náð jafntefli'} ${fWlt(flip.wlt)} `);
+    [...flip.cats].sort((x, y) => (y[2] - y[1]) - (x[2] - x[1])).forEach((c) => { const t = document.createElement('span'); t.className = 'wx-bx-cat' + (c[2] < c[1] ? ' down' : ''); t.textContent = (c[2] > c[1] ? '+' : '−') + LABEL9[c[0]]; h.appendChild(t); });
+    d.appendChild(h);
+    flip.moves.forEach((m) => {
+      const l = document.createElement('div'); l.className = 'wx-bx-move';
+      const b = document.createElement('b'); b.textContent = m.in.name;
+      const g = document.createElement('span'); g.className = 'wx-bx-mut'; g.textContent = ` (${benchLine(m.in)})`;
+      l.append(b, ` inn${m.out ? ` fyrir ${m.out.name}` : ' í laust sæti'} ${fDay(m.in.day)}`, g);
+      d.appendChild(l);
+    });
+    return d;
+  };
   // "20.–25. okt." or "26. okt.–1. nóv."; empty when the dates aren't known
   const weekDates = (w) => {
     const r = dash.data('week_dates').data.find((x) => x.week === w); if (!r) return '';
@@ -2253,15 +2278,21 @@ dash.calc('week_dates', {
       const ba = bench.find((b) => b.week === w && b.teamId === r.awayId), bh = bench.find((b) => b.week === w && b.teamId === r.homeId);
       if (ba && bh) {
         const m2 = document.createElement('div'); m2.className = 'wx-rc-meta';
+        const details = [];
         for (const b of [ba, bh]) {
           if (!b.flip) continue;
+          const wrap = document.createElement('span'); wrap.className = 'wx-bx-tipwrap';
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'wx-bx-pillbtn'; btn.setAttribute('aria-expanded', 'false');
           const p = document.createElement('span'); p.className = 'wx-pill could';
           // +AST for a category the moves win (or tie from a loss), −FT% for one they give away
           const cats = [...b.flip.cats].sort((x, y) => (y[2] - y[1]) - (x[2] - x[1])).map((c) => (c[2] > c[1] ? '+' : '−') + LABEL9[c[0]]).join(' ');
           p.textContent = `${b.team} gat ${b.flip.to === 'W' ? 'unnið' : 'náð jafntefli'} ${fWlt(b.flip.wlt)}` + (cats ? ` · ${cats}` : '');
-          p.title = benchMoves(b.flip).join('\n'); m2.appendChild(p);
+          p.append(' ▾'); btn.appendChild(p);
+          const det = benchDetail(b.flip); det.hidden = true; details.push(det);
+          btn.addEventListener('click', () => { det.hidden = !det.hidden; btn.setAttribute('aria-expanded', String(!det.hidden)); wrap.classList.toggle('open', !det.hidden); });
+          wrap.append(btn, benchDetail(b.flip, true)); m2.appendChild(wrap);
         }
-        if (m2.childNodes.length) card.appendChild(m2);
+        if (m2.childNodes.length) card.append(m2, ...details);
       }
       box.appendChild(card);
     }
@@ -2977,19 +3008,20 @@ dash.calc('week_dates', {
       }
       sp.appendChild(strip);
       const hf = document.createElement('td');
-      if (r.flip) { const p = document.createElement('span'); p.className = 'wx-res W'; p.textContent = fWlt(r.flip.wlt); hf.appendChild(p); } else { hf.className = 'wx-bx-mut'; hf.textContent = '–'; }
+      let det = null;
+      if (r.flip) {
+        const wrap = document.createElement('span'); wrap.className = 'wx-bx-tipwrap right';
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'wx-bx-pillbtn'; btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', `Vika ${r.week}: sjá skiptingarnar`);
+        const p = document.createElement('span'); p.className = 'wx-res W'; p.textContent = fWlt(r.flip.wlt) + ' ▾'; btn.appendChild(p);
+        wrap.append(btn, benchDetail(r.flip, true)); hf.appendChild(wrap);
+        det = document.createElement('tr'); det.className = 'wx-bx-detrow'; det.hidden = true;
+        const td = document.createElement('td'); td.colSpan = 4; td.appendChild(benchDetail(r.flip)); det.appendChild(td);
+        const toggle = () => { det.hidden = !det.hidden; btn.setAttribute('aria-expanded', String(!det.hidden)); wrap.classList.toggle('open', !det.hidden); };
+        tr.classList.add('wx-bx-click'); tr.addEventListener('click', toggle);
+      } else { hf.className = 'wx-bx-mut'; hf.textContent = '–'; }
       [wk, rs, sp, hf].forEach((td) => tr.appendChild(td));
-      tb.appendChild(tr);
-    }
-    const box = root.querySelector('#wx-bench-flips'); box.replaceChildren();
-    for (const r of [...flips].reverse()) {
-      const p = document.createElement('p'); const b = document.createElement('b'); b.textContent = `Vika ${r.week}`;
-      const tw = res[r.week];
-      const nw = (t) => { const e = document.createElement('span'); e.className = 'wx-bx-nw'; e.textContent = t; return e; };
-      p.append(b, ` gegn ${r.opp}: `, nw(tw ? `${tw.cw}–${tw.cl}${tw.ct ? '–' + tw.ct : ''}` : ''), ' hefði orðið ', nw(fWlt(r.flip.wlt)));
-      [...r.flip.cats].sort((x, y) => (y[2] - y[1]) - (x[2] - x[1])).forEach((c) => { const t = document.createElement('span'); t.className = 'wx-bx-cat' + (c[2] < c[1] ? ' down' : ''); t.textContent = (c[2] > c[1] ? '+' : '−') + LABEL9[c[0]]; p.appendChild(t); });
-      benchMoves(r.flip).forEach((m) => { p.appendChild(document.createElement('br')); p.append(m); });
-      box.appendChild(p);
+      tb.appendChild(tr); if (det) tb.appendChild(det);
     }
   }
 
