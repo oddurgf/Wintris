@@ -16,8 +16,10 @@ A 0-for-n shooting game has no FG% to divide by, so the team's missing attempts 
 each move either putting a bench player who played that day into a free active slot (an
 active player with no game held it) or swapping him for an active player who played that
 same day (the starter's whole game comes out). Lineups must fit Fantrax's 8 active slots by
-position, and a day counts only if the team was under the week's games max at the start of
-it. Each candidate lineup's 9 categories are recomputed against the opponent's real totals.
+position, a day counts only if the team was under the week's games max at the start of it,
+and the lineup gets no more games than the max (or the team's real games, if more): Fantrax
+lets a team overshoot on its last day, but that would make the comparison unfair. At most
+MAX_MOVES moves. Each candidate lineup's 9 categories are recomputed against the opponent's real totals.
 The row keeps the fewest moves that turn a loss or draw into a win (or a loss into a draw).
 
 Finished weeks already in OUT are kept; the two latest finished weeks are always redone
@@ -34,7 +36,7 @@ from fetch_weeks import CAT, fxpa, finished_weeks  # noqa: E402
 SLOTS = ["300", "300", "301", "303", "304", "305", "310", "309"]
 COUNT = ["PTS", "REB", "AST", "ST", "BLK", "TPM", "TO"]
 CATS = COUNT + ["FGP", "FTP"]
-MAX_MOVES = 6
+MAX_MOVES = 3  # a "different lineup" is a few changes, not a perfect hindsight week
 REDO_LAST = 2
 
 
@@ -154,7 +156,7 @@ def fits(players, pos):
     return all(place(p, set()) for p in players)
 
 
-def legal(sel, pos, gmax):
+def legal(sel, pos, gmax, cap):
     by_day = defaultdict(list)
     for g in sel:
         by_day[g["day"]].append(g["sid"])
@@ -165,7 +167,9 @@ def legal(sel, pos, gmax):
         if not fits(by_day[day], pos):
             return False
         played += len(by_day[day])
-    return True
+    # Fantrax would let a team overshoot the max on its last day, but a fair "different lineup"
+    # gets no more games than the max (or than the team really played, if that was more)
+    return cap is None or played <= cap
 
 
 def best_lineup(active, bench, opp, pos, gmax, sd, corr):
@@ -176,6 +180,7 @@ def best_lineup(active, bench, opp, pos, gmax, sd, corr):
         return (r[0] + 0.5 * r[2]) * 10 + soft
 
     sel = list(active)
+    cap = None if gmax is None else max(gmax, len(active))
     t = totals(sel, corr)
     o = outcomes(t, opp)
     steps = [(None, None, o)]
@@ -188,7 +193,7 @@ def best_lineup(active, bench, opp, pos, gmax, sd, corr):
                 continue
             for a in [None] + [g for g in sel if g["day"] == b["day"]]:
                 cand = [g for g in sel if g is not a] + [b]
-                if not legal(cand, pos, gmax):
+                if not legal(cand, pos, gmax, cap):
                     continue
                 ct = totals(cand, corr)
                 co = outcomes(ct, opp)
@@ -245,6 +250,7 @@ def compute_week(week, period, stats, schedule, gmax, sd):
             steps = best_lineup(active, bench, opp, pos, gmax, sd, corr)
             real = wlt(steps[0][2])
             row["best"] = wlt(steps[-1][2])
+            row["cats"] = {c: [steps[0][2][c], steps[-1][2][c]] for c in CATS}  # real vs best lineup, +1/0/-1
             for want in ("W", "D"):
                 if result(real) == "W" or (want == "D" and result(real) != "L"):
                     continue
