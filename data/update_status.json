@@ -1,10 +1,7 @@
 {
-"week": 8,
+"week": 9,
 "runs": [
-"2026-12-14T11:07:07Z",
-"2026-12-15T06:30:37Z",
-"2026-12-15T08:54:38Z",
-"2026-12-15T12:10:58Z"
+"2026-12-21T09:39:53Z"
 ],
 "log": [
 {
@@ -276,6 +273,12 @@
 "week": 8,
 "allEventsFinished": true,
 "changed": false
+},
+{
+"at": "2026-12-21T09:39:53Z",
+"week": 9,
+"allEventsFinished": true,
+"changed": true
 }
 ]
 }
