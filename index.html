@@ -160,16 +160,22 @@ body #dash-root .wx-bx-tiles { display: grid; grid-template-columns: repeat(3, m
 body #dash-root .wx-bx-tiles .wx-tile { padding: 10px; gap: 2px; }
 body #dash-root .wx-bx-tiles .wx-tile-k, body #dash-root .wx-bx-tiles .wx-tile-s { font-size: .7rem; }
 body #dash-root .wx-bx-tiles .wx-tile-v { font-family: var(--font-display); font-weight: 500; font-size: 1.4rem; }
-body #dash-root #wx-bench td:nth-child(3), body #dash-root #wx-bench th:nth-child(3) { text-align: left; width: 42%; }
-body #dash-root .wx-bx-nums { display: flex; justify-content: space-between; font-size: .74rem; }
-body #dash-root .wx-bx-split { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: rgba(255,255,255,.05); margin-top: 4px; }
-body #dash-root .wx-bx-split i { display: block; background: var(--ice); }
-body #dash-root .wx-bx-split b { display: block; background: var(--orange); opacity: .85; }
+body #dash-root #wx-bench td:nth-child(3), body #dash-root #wx-bench th:nth-child(3) { text-align: left; width: 55%; }
+body #dash-root .wx-bx-strip { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; }
+body #dash-root .wx-bx-head span { font-size: .55rem; text-align: center; letter-spacing: 0; overflow: hidden; }
+body #dash-root .wx-bx-sq { height: 22px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: .6rem; font-weight: 700; color: #fff; }
+body #dash-root .wx-bx-sq.W, body #dash-root .wx-bx-leg i.W { background: color-mix(in srgb, var(--color-ok) 30%, transparent); }
+body #dash-root .wx-bx-sq.L, body #dash-root .wx-bx-leg i.L { background: color-mix(in srgb, var(--color-bad) 25%, transparent); }
+body #dash-root .wx-bx-sq.T { background: rgba(255,255,255,.08); }
+body #dash-root .wx-bx-sq.F, body #dash-root .wx-bx-leg i.F { background: color-mix(in srgb, var(--color-ok) 45%, transparent); outline: 2px solid var(--color-ok); outline-offset: -2px; }
+body #dash-root .wx-bx-leg { font-size: .72rem; color: var(--color-fg-muted); margin: 6px 0 0; }
+body #dash-root .wx-bx-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin: 0 3px 0 8px; }
+body #dash-root .wx-bx-leg i:first-child { margin-left: 0; }
 body #dash-root .wx-bx-flips { margin-top: 12px; font-size: .84rem; line-height: 1.45; }
 body #dash-root .wx-bx-flips p { margin: 0 0 8px; }
 body #dash-root .wx-bx-cat { font-size: .68rem; border-radius: 6px; padding: 1px 6px; margin-left: 4px; background: rgba(95,211,154,.14); color: var(--color-ok); }
 body #dash-root .wx-bx-mut { color: var(--color-fg-muted); }
-body #dash-root .wx-bx-nw { white-space: nowrap; }
+body #dash-root .wx-bx-nw, body #dash-root #wx-bench .wx-res { white-space: nowrap; }
 body #dash-root .wx-more { display: flex; justify-content: space-between; align-items: center; gap: 4px 12px; flex-wrap: wrap; }
 body #dash-root .wx-linkbtn { font: inherit; font-size: .85rem; background: none; border: 0; color: var(--ice); cursor: pointer; min-height: 44px; padding: 0; }
 body #dash-root .wx-linkbtn[data-goto] { margin-left: auto; }
@@ -643,7 +649,7 @@ body #dash-root .sx-phone { display: none; }
       <div class="wx-help" hidden>
         <div><b>Sóp</b>: leikur sem endaði 9–0.</div>
         <div><b>Óheppni</b>: liðið tapaði þótt það hefði unnið fleiri lið en það tapaði fyrir ef allir hefðu mætt öllum þessa viku.</div>
-        <div><b>Gat unnið</b>: annað liðsval, dag fyrir dag innan leikjahámarksins, hefði snúið leiknum. <b>Bekkur</b>: stig sem varamenn liðanna skoruðu á dögum sem þeir spiluðu. Skiptingarnar sjást undir Liðið mitt → Tímabilið → Bekkurinn.</div>
+        <div><b>Gat unnið</b>: annað liðsval, dag fyrir dag innan leikjahámarksins, hefði snúið leiknum. Á eftir koma flokkarnir sem hefðu snúist. Skiptingarnar sjást undir Liðið mitt → Tímabilið → Bekkurinn.</div>
         <div><b>Réðst á …</b>: einn tæpur flokkur réð úrslitum. Hefði sigurliðið tapað honum hefði leikurinn snúist eða orðið jafntefli. Talan er munurinn í flokknum. Sömu mörk og í tæpum flokkum.</div>
       </div>
       <div class="wx-results" id="wx-results" data-source="results"></div>
@@ -764,15 +770,16 @@ body #dash-root .sx-phone { display: none; }
         <div class="wx-cardhead"><h3>Bekkurinn</h3><button type="button" class="wx-q" aria-expanded="false" aria-label="Skýring"><span>?</span></button></div>
         <p class="wx-note">Hvað varamennirnir skoruðu og hvort annað liðsval hefði snúið leiknum.</p>
         <div class="wx-help" hidden>
-          <div><b>Stig á bekk</b>: stig sem leikmenn á bekknum skoruðu á dögum sem þeir spiluðu. Hrá tala, ekki það sem liðið hefði grætt. <b>Ónotaðir</b>: leikir undir hámarki vikunnar sem liðið nýtti ekki.</div>
+          <div><b>Reitirnir</b>: flokkarnir 9 í raunverulega leiknum, grænt unnið og rautt tapað. <b>↑</b> merkir flokk sem skiptingarnar hefðu snúið. <b>Flokkar sem snúast</b>: samtals yfir tímabilið. <b>Ónotaðir</b>: leikir undir hámarki vikunnar sem liðið nýtti ekki.</div>
           <div><b>Hefði</b>: bestu úrslit sem fundust með því að skipta varamanni inn, dag fyrir dag. Varamaður fer annaðhvort í laust sæti (byrjunarmaður án leiks þann dag) eða í stað byrjunarmanns sem spilaði sama dag, og þá dettur allur leikur þess byrjunarmanns út. Stöðurnar í byrjunarliðinu gilda eins og í Fantrax, liðið fær ekki fleiri leiki en hámark vikunnar og allir 9 flokkarnir eru reiknaðir upp á nýtt gegn raunverulegum tölum mótherjans. Mest 3 skiptingar; sýndar eru fæstu skiptingarnar sem dugðu.</div>
           <div>Fantrax gefur aðeins FG% og FT% fyrir hvern leik, svo skotin eru reiknuð út frá stigum, þristum og vítum dagsins. Þar sem liðið hitti ekki úr neinu skoti er tilraunum skipt eftir FG% liðsins í vikunni.</div>
         </div>
         <div class="wx-bx-tiles" id="wx-bench-tiles" data-source="bench"></div>
         <table class="wx-t" id="wx-bench" data-source="bench" data-row-key="key">
-          <thead><tr><th>Vika</th><th>Úrslit</th><th>PTS virkir / bekkur</th><th>Hefði</th></tr></thead>
+          <thead><tr><th>Vika</th><th>Úrslit</th><th><div class="wx-bx-strip wx-bx-head"><span>PTS</span><span>REB</span><span>AST</span><span>ST</span><span>BLK</span><span>3P</span><span>TO</span><span>FG</span><span>FT</span></div></th><th>Hefði</th></tr></thead>
           <tbody></tbody>
         </table>
+        <p class="wx-bx-leg"><i class="W"></i>unnið <i class="L"></i>tapað <i class="F"></i>↑ hefði snúist með skiptingunum</p>
         <div class="wx-bx-flips" id="wx-bench-flips"></div>
       </div>
       <div class="wx-tiles" id="wx-tiles-extra" data-source="form trophies"></div>
@@ -1118,9 +1125,9 @@ body #dash-root .sx-phone { display: none; }
 
       <article class="wx-card" id="ex-bekkur">
         <h3>Bekkurinn og „gat unnið“</h3>
-        <p>Fantrax skráir hvaða leikmenn voru í byrjunarliðinu og hverjir á bekknum hvern dag. <b>Bekkur</b> á úrslitum vikunnar og <b>Stig á bekk</b> eru stigin sem varamennirnir skoruðu á dögum sem þeir spiluðu. Það er hrá tala: til að koma varamanni inn hefði þurft að taka annan út.</p>
+        <p>Fantrax skráir hvaða leikmenn voru í byrjunarliðinu og hverjir á bekknum hvern dag, og hvað hver þeirra gerði í öllum 9 flokkunum.</p>
         <p><b>Gat unnið</b> reiknar það rétt. Byrjað er á raunverulega liðinu og varamönnum skipt inn einum í einu, dag fyrir dag. Varamaður fer annaðhvort í laust sæti (byrjunarmaður sem átti ekki leik þann dag) eða í stað byrjunarmanns sem spilaði sama dag, og þá dettur allur leikur hans út. Stöðurnar í byrjunarliðinu gilda eins og í Fantrax, liðið fær ekki fleiri leiki en hámark vikunnar (þótt Fantrax leyfi að fara yfir það á síðasta degi) og allir 9 flokkarnir eru reiknaðir upp á nýtt gegn raunverulegum tölum mótherjans. Mest 3 skiptingar eru leyfðar, og sýndar eru fæstu skiptingarnar sem dugðu til að snúa tapi í sigur (eða í jafntefli). Lið sem tapaði 1–8 getur því átt möguleika ef margir flokkar voru tæpir.</p>
-        <p>Undir Liðið mitt → Tímabilið sýnir <b>Bekkurinn</b> hverja viku og nákvæmlega hvaða skiptingar hefðu dugað.</p>
+        <p>Á úrslitum vikunnar segir pillan hvaða flokkar hefðu snúist (t.d. „DSK gat unnið 5–4 · ST“). Undir Liðið mitt → Tímabilið sýnir <b>Bekkurinn</b> flokkana 9 hverja viku, með ↑ á þeim sem hefðu snúist, og nákvæmlega hvaða skiptingar hefðu dugað.</p>
         <div class="wx-more"><button type="button" class="wx-linkbtn" data-goto="lid" data-goseg="timabil">Liðið mitt → Tímabilið</button></div>
       </article>
 
@@ -1964,6 +1971,7 @@ dash.calc('week_dates', {
   const DOW = ['sun.', 'mán.', 'þri.', 'mið.', 'fim.', 'fös.', 'lau.'];
   // "fim. 10. des." from "2026-12-10"
   const fDay = (iso) => { const d = new Date(iso + 'T12:00:00Z'); return `${DOW[d.getUTCDay()]} ${d.getUTCDate()}. ${MON[d.getUTCMonth()]}`; };
+  const BX_CATS = ['PTS', 'REB', 'AST', 'ST', 'BLK', 'TPM', 'TO', 'FGP', 'FTP'];
   const LABEL9 = { PTS: 'PTS', REB: 'REB', AST: 'AST', ST: 'ST', BLK: 'BLK', TPM: '3PTM', TO: 'TO', FGP: 'FG%', FTP: 'FT%' };
   const fWlt = (r) => (r[2] ? `${r[0]}–${r[1]}–${r[2]}` : `${r[0]}–${r[1]}`);
   const benchLine = (g) => `${g.PTS} PTS · ${g.REB} REB · ${g.AST} AST`;
@@ -2246,12 +2254,11 @@ dash.calc('week_dates', {
         for (const b of [ba, bh]) {
           if (!b.flip) continue;
           const p = document.createElement('span'); p.className = 'wx-pill could';
-          p.textContent = `${b.team} gat ${b.flip.to === 'W' ? 'unnið' : 'náð jafntefli'} ${fWlt(b.flip.wlt)}`;
+          const cats = b.flip.cats.filter((c) => c[2] > c[1]).map((c) => LABEL9[c[0]]).join(' ');
+          p.textContent = `${b.team} gat ${b.flip.to === 'W' ? 'unnið' : 'náð jafntefli'} ${fWlt(b.flip.wlt)}` + (cats ? ` · ${cats}` : '');
           p.title = benchMoves(b.flip).join('\n'); m2.appendChild(p);
         }
-        const g = document.createElement('span'); g.className = 'wx-rc-gp'; g.textContent = `Bekkur ${fNum(ba.bench.PTS)}–${fNum(bh.bench.PTS)} stig`;
-        g.title = 'Stig sem varamenn liðanna skoruðu á dögum sem þeir spiluðu'; m2.appendChild(g);
-        card.appendChild(m2);
+        if (m2.childNodes.length) card.appendChild(m2);
       }
       box.appendChild(card);
     }
@@ -2933,9 +2940,6 @@ dash.calc('week_dates', {
     const rows = all.filter((r) => r.teamId === id).sort((a, b) => a.week - b.week);
     card.hidden = !rows.length; if (!rows.length) return;
     const res = Object.fromEntries(dash.data('team_week').data.filter((r) => r.teamId === id).map((r) => [r.week, r]));
-    const stat = Object.fromEntries(dash.data('stats').data.filter((r) => r.teamId === id).map((r) => [r.week, r]));
-    const tot = {}; all.forEach((r) => { tot[r.teamId] = (tot[r.teamId] || 0) + r.bench.PTS; });
-    const rank = Object.entries(tot).sort((a, b) => b[1] - a[1]).findIndex((x) => x[0] === id) + 1;
     const unused = rows.reduce((n, r) => n + (r.max != null ? Math.max(0, r.max - r.gp) : 0), 0);
     const notWon = rows.filter((r) => res[r.week] && res[r.week].res !== 1).length;
     const flips = rows.filter((r) => r.flip);
@@ -2945,7 +2949,9 @@ dash.calc('week_dates', {
       [['wx-tile-k', k], ['wx-tile-v', v], ['wx-tile-s', sub]].forEach(([c, t]) => { const e = document.createElement('div'); e.className = c; e.textContent = t; d.appendChild(e); });
       tiles.appendChild(d);
     };
-    tile('Stig á bekk', fNum(tot[id]), `${rank}. mest af ${Object.keys(tot).length}`);
+    const catN = {}; flips.forEach((r) => r.flip.cats.filter((c) => c[2] > c[1]).forEach((c) => { catN[c[0]] = (catN[c[0]] || 0) + 1; }));
+    const nCats = Object.values(catN).reduce((a, b) => a + b, 0), most = Object.entries(catN).sort((a, b) => b[1] - a[1])[0];
+    tile('Flokkar sem snúast', String(nCats), most ? `oftast ${LABEL9[most[0]]} (${most[1]}×)` : 'engir enn');
     tile('Leikir á bekk', fNum(rows.reduce((n, r) => n + r.benchG, 0)), `${unused} ónotaðir`);
     tile('Hefði snúið', String(flips.length), `af ${notWon} ${notWon === 1 ? 'tapi/jafntefli' : 'töpum/jöfnum'}`);
     const tb = root.querySelector('#wx-bench tbody'); tb.replaceChildren();
@@ -2956,12 +2962,16 @@ dash.calc('week_dates', {
       const rs = document.createElement('td');
       if (tw) { const p = document.createElement('span'); p.className = 'wx-res ' + (tw.res === 1 ? 'W' : tw.res === 0 ? 'L' : 'T'); p.textContent = `${tw.cw}–${tw.cl}${tw.ct ? '–' + tw.ct : ''}`; rs.appendChild(p); }
       const sp = document.createElement('td');
-      const ap = stat[r.week] ? stat[r.week].PTS : 0, bp = r.bench.PTS, sum = ap + bp || 1;
-      const nums = document.createElement('div'); nums.className = 'wx-bx-nums';
-      const a1 = document.createElement('span'); a1.textContent = fNum(ap); const b1 = document.createElement('span'); b1.className = 'wx-bx-mut'; b1.textContent = fNum(bp); nums.append(a1, b1);
-      const bar = document.createElement('div'); bar.className = 'wx-bx-split';
-      const i1 = document.createElement('i'); i1.style.width = (100 * ap / sum) + '%'; const i2 = document.createElement('b'); i2.style.width = (100 * bp / sum) + '%'; bar.append(i1, i2);
-      sp.append(nums, bar);
+      const strip = document.createElement('div'); strip.className = 'wx-bx-strip';
+      const up = new Set(r.flip ? r.flip.cats.filter((c) => c[2] > c[1]).map((c) => c[0]) : []);
+      for (const c of BX_CATS) {
+        const v = r.cats ? r.cats[c][0] : 0, q = document.createElement('span');
+        q.className = 'wx-bx-sq ' + (up.has(c) ? 'F' : v > 0 ? 'W' : v < 0 ? 'L' : 'T');
+        q.title = `${LABEL9[c]}: ${v > 0 ? 'unnið' : v < 0 ? 'tapað' : 'jafnt'}${up.has(c) ? ', hefði snúist' : ''}`;
+        if (up.has(c)) q.textContent = '↑';
+        strip.appendChild(q);
+      }
+      sp.appendChild(strip);
       const hf = document.createElement('td');
       if (r.flip) { const p = document.createElement('span'); p.className = 'wx-res W'; p.textContent = fWlt(r.flip.wlt); hf.appendChild(p); } else { hf.className = 'wx-bx-mut'; hf.textContent = '–'; }
       [wk, rs, sp, hf].forEach((td) => tr.appendChild(td));
