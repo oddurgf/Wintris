@@ -8947,6 +8947,935 @@
 ]
 }
 }
+],
+"10": [
+{
+"week": 10,
+"teamId": "tk5ocwd4mv5hl8ue",
+"oppId": "o86y7xj2mv9hg8zh",
+"gp": 24,
+"max": 24,
+"benchG": 4,
+"bench": {
+"PTS": 69,
+"REB": 26,
+"AST": 19,
+"ST": 1,
+"BLK": 1,
+"TPM": 8,
+"TO": 13,
+"FGM": 23,
+"FGA": 55,
+"FTM": 15,
+"FTA": 18
+},
+"top": {
+"name": "Aaron Gordon",
+"G": 2,
+"PTS": 32,
+"REB": 11,
+"AST": 6
+},
+"flip": null,
+"best": [
+4,
+5,
+0
+],
+"cats": {
+"PTS": [
+1,
+1
+],
+"REB": [
+1,
+1
+],
+"AST": [
+1,
+1
+],
+"ST": [
+-1,
+-1
+],
+"BLK": [
+-1,
+-1
+],
+"TPM": [
+-1,
+-1
+],
+"TO": [
+-1,
+-1
+],
+"FGP": [
+-1,
+1
+],
+"FTP": [
+-1,
+-1
+]
+}
+},
+{
+"week": 10,
+"teamId": "1or2t6ygmv86btob",
+"oppId": "8ecr0cc6mv5skym1",
+"gp": 24,
+"max": 24,
+"benchG": 16,
+"bench": {
+"PTS": 262,
+"REB": 92,
+"AST": 41,
+"ST": 13,
+"BLK": 16,
+"TPM": 29,
+"TO": 43,
+"FGM": 88,
+"FGA": 179,
+"FTM": 57,
+"FTA": 70
+},
+"top": {
+"name": "Norman Powell",
+"G": 2,
+"PTS": 61,
+"REB": 3,
+"AST": 3
+},
+"flip": null,
+"best": [
+8,
+1,
+0
+],
+"cats": {
+"PTS": [
+1,
+1
+],
+"REB": [
+1,
+1
+],
+"AST": [
+-1,
+-1
+],
+"ST": [
+1,
+1
+],
+"BLK": [
+1,
+1
+],
+"TPM": [
+1,
+1
+],
+"TO": [
+-1,
+1
+],
+"FGP": [
+1,
+1
+],
+"FTP": [
+-1,
+1
+]
+}
+},
+{
+"week": 10,
+"teamId": "rrwiih80mv866c6h",
+"oppId": "umngimotmv5gs8hc",
+"gp": 24,
+"max": 24,
+"benchG": 15,
+"bench": {
+"PTS": 193,
+"REB": 79,
+"AST": 40,
+"ST": 11,
+"BLK": 13,
+"TPM": 17,
+"TO": 24,
+"FGM": 67,
+"FGA": 136,
+"FTM": 42,
+"FTA": 50
+},
+"top": {
+"name": "Isaiah Joe",
+"G": 3,
+"PTS": 58,
+"REB": 6,
+"AST": 8
+},
+"flip": null,
+"best": [
+8,
+1,
+0
+],
+"cats": {
+"PTS": [
+1,
+1
+],
+"REB": [
+-1,
+-1
+],
+"AST": [
+1,
+1
+],
+"ST": [
+-1,
+1
+],
+"BLK": [
+1,
+1
+],
+"TPM": [
+1,
+1
+],
+"TO": [
+0,
+1
+],
+"FGP": [
+1,
+1
+],
+"FTP": [
+1,
+1
+]
+}
+},
+{
+"week": 10,
+"teamId": "n519blcgmvcdvsz3",
+"oppId": "sxnma7w9mv71dpmn",
+"gp": 19,
+"max": 24,
+"benchG": 5,
+"bench": {
+"PTS": 62,
+"REB": 20,
+"AST": 9,
+"ST": 6,
+"BLK": 1,
+"TPM": 7,
+"TO": 7,
+"FGM": 24,
+"FGA": 44,
+"FTM": 7,
+"FTA": 9
+},
+"top": {
+"name": "Miles Bridges",
+"G": 2,
+"PTS": 24,
+"REB": 9,
+"AST": 4
+},
+"flip": null,
+"best": [
+2,
+7,
+0
+],
+"cats": {
+"PTS": [
+-1,
+-1
+],
+"REB": [
+-1,
+-1
+],
+"AST": [
+-1,
+-1
+],
+"ST": [
+-1,
+-1
+],
+"BLK": [
+-1,
+-1
+],
+"TPM": [
+-1,
+-1
+],
+"TO": [
+1,
+1
+],
+"FGP": [
+-1,
+-1
+],
+"FTP": [
+-1,
+1
+]
+}
+},
+{
+"week": 10,
+"teamId": "umngimotmv5gs8hc",
+"oppId": "rrwiih80mv866c6h",
+"gp": 24,
+"max": 24,
+"benchG": 12,
+"bench": {
+"PTS": 176,
+"REB": 88,
+"AST": 48,
+"ST": 13,
+"BLK": 12,
+"TPM": 14,
+"TO": 24,
+"FGM": 67,
+"FGA": 140,
+"FTM": 28,
+"FTA": 43
+},
+"top": {
+"name": "Anthony Black",
+"G": 3,
+"PTS": 48,
+"REB": 15,
+"AST": 13
+},
+"flip": null,
+"best": [
+4,
+5,
+0
+],
+"cats": {
+"PTS": [
+-1,
+-1
+],
+"REB": [
+1,
+1
+],
+"AST": [
+-1,
+-1
+],
+"ST": [
+1,
+1
+],
+"BLK": [
+-1,
+-1
+],
+"TPM": [
+-1,
+-1
+],
+"TO": [
+0,
+1
+],
+"FGP": [
+-1,
+-1
+],
+"FTP": [
+-1,
+1
+]
+}
+},
+{
+"week": 10,
+"teamId": "f08p3vyymv9l3uz9",
+"oppId": "h4uo382amv5utmbg",
+"gp": 24,
+"max": 24,
+"benchG": 5,
+"bench": {
+"PTS": 48,
+"REB": 20,
+"AST": 31,
+"ST": 6,
+"BLK": 2,
+"TPM": 6,
+"TO": 13,
+"FGM": 18,
+"FGA": 55,
+"FTM": 6,
+"FTA": 9
+},
+"top": {
+"name": "Keyonte George",
+"G": 1,
+"PTS": 21,
+"REB": 1,
+"AST": 14
+},
+"flip": null,
+"best": [
+4,
+5,
+0
+],
+"cats": {
+"PTS": [
+-1,
+-1
+],
+"REB": [
+1,
+1
+],
+"AST": [
+1,
+1
+],
+"ST": [
+-1,
+-1
+],
+"BLK": [
+-1,
+-1
+],
+"TPM": [
+-1,
+-1
+],
+"TO": [
+0,
+1
+],
+"FGP": [
+-1,
+-1
+],
+"FTP": [
+-1,
+1
+]
+}
+},
+{
+"week": 10,
+"teamId": "h4uo382amv5utmbg",
+"oppId": "f08p3vyymv9l3uz9",
+"gp": 24,
+"max": 24,
+"benchG": 9,
+"bench": {
+"PTS": 103,
+"REB": 43,
+"AST": 35,
+"ST": 12,
+"BLK": 9,
+"TPM": 6,
+"TO": 22,
+"FGM": 41,
+"FGA": 75,
+"FTM": 15,
+"FTA": 23
+},
+"top": {
+"name": "Kingston Flemings",
+"G": 3,
+"PTS": 36,
+"REB": 4,
+"AST": 18
+},
+"flip": null,
+"best": [
+7,
+2,
+0
+],
+"cats": {
+"PTS": [
+1,
+1
+],
+"REB": [
+-1,
+-1
+],
+"AST": [
+-1,
+-1
+],
+"ST": [
+1,
+1
+],
+"BLK": [
+1,
+1
+],
+"TPM": [
+1,
+1
+],
+"TO": [
+0,
+1
+],
+"FGP": [
+1,
+1
+],
+"FTP": [
+1,
+1
+]
+}
+},
+{
+"week": 10,
+"teamId": "sxnma7w9mv71dpmn",
+"oppId": "n519blcgmvcdvsz3",
+"gp": 23,
+"max": 24,
+"benchG": 10,
+"bench": {
+"PTS": 200,
+"REB": 39,
+"AST": 45,
+"ST": 16,
+"BLK": 2,
+"TPM": 27,
+"TO": 21,
+"FGM": 67,
+"FGA": 149,
+"FTM": 39,
+"FTA": 44
+},
+"top": {
+"name": "Brayden Burries",
+"G": 3,
+"PTS": 49,
+"REB": 14,
+"AST": 4
+},
+"flip": null,
+"best": [
+9,
+0,
+0
+],
+"cats": {
+"PTS": [
+1,
+1
+],
+"REB": [
+1,
+1
+],
+"AST": [
+1,
+1
+],
+"ST": [
+1,
+1
+],
+"BLK": [
+1,
+1
+],
+"TPM": [
+1,
+1
+],
+"TO": [
+-1,
+1
+],
+"FGP": [
+1,
+1
+],
+"FTP": [
+1,
+1
+]
+}
+},
+{
+"week": 10,
+"teamId": "kcpss0xkmv5tqcsh",
+"oppId": "ck48czqmmvarwe4z",
+"gp": 23,
+"max": 24,
+"benchG": 16,
+"bench": {
+"PTS": 238,
+"REB": 102,
+"AST": 51,
+"ST": 15,
+"BLK": 19,
+"TPM": 33,
+"TO": 23,
+"FGM": 94,
+"FGA": 187,
+"FTM": 17,
+"FTA": 35
+},
+"top": {
+"name": "Alex Sarr",
+"G": 4,
+"PTS": 51,
+"REB": 23,
+"AST": 4
+},
+"flip": {
+"to": "W",
+"wlt": [
+5,
+4,
+0
+],
+"cats": [
+[
+"FGP",
+-1,
+1
+],
+[
+"FTP",
+-1,
+1
+]
+],
+"moves": [
+{
+"in": {
+"name": "Alex Sarr",
+"day": "2026-12-23",
+"PTS": 9,
+"REB": 4,
+"AST": 2
+},
+"out": {
+"name": "Stephon Castle",
+"day": "2026-12-23",
+"PTS": 14,
+"REB": 1,
+"AST": 7
+}
+},
+{
+"in": {
+"name": "Domantas Sabonis",
+"day": "2026-12-27",
+"PTS": 25,
+"REB": 12,
+"AST": 7
+},
+"out": null
+},
+{
+"in": {
+"name": "Josh Hart",
+"day": "2026-12-23",
+"PTS": 11,
+"REB": 7,
+"AST": 9
+},
+"out": {
+"name": "Jaden McDaniels",
+"day": "2026-12-23",
+"PTS": 9,
+"REB": 6,
+"AST": 2
+}
+}
+]
+},
+"best": [
+5,
+4,
+0
+],
+"cats": {
+"PTS": [
+-1,
+-1
+],
+"REB": [
+-1,
+-1
+],
+"AST": [
+1,
+1
+],
+"ST": [
+1,
+1
+],
+"BLK": [
+-1,
+-1
+],
+"TPM": [
+1,
+1
+],
+"TO": [
+-1,
+-1
+],
+"FGP": [
+-1,
+1
+],
+"FTP": [
+-1,
+1
+]
+}
+},
+{
+"week": 10,
+"teamId": "o86y7xj2mv9hg8zh",
+"oppId": "tk5ocwd4mv5hl8ue",
+"gp": 24,
+"max": 24,
+"benchG": 3,
+"bench": {
+"PTS": 9,
+"REB": 5,
+"AST": 3,
+"ST": 0,
+"BLK": 1,
+"TPM": 0,
+"TO": 0,
+"FGM": 2,
+"FGA": 9,
+"FTM": 5,
+"FTA": 6
+},
+"top": {
+"name": "DeMar DeRozan",
+"G": 2,
+"PTS": 9,
+"REB": 5,
+"AST": 3
+},
+"flip": null,
+"best": [
+6,
+3,
+0
+],
+"cats": {
+"PTS": [
+-1,
+-1
+],
+"REB": [
+-1,
+-1
+],
+"AST": [
+-1,
+-1
+],
+"ST": [
+1,
+1
+],
+"BLK": [
+1,
+1
+],
+"TPM": [
+1,
+1
+],
+"TO": [
+1,
+1
+],
+"FGP": [
+1,
+1
+],
+"FTP": [
+1,
+1
+]
+}
+},
+{
+"week": 10,
+"teamId": "ck48czqmmvarwe4z",
+"oppId": "kcpss0xkmv5tqcsh",
+"gp": 24,
+"max": 24,
+"benchG": 11,
+"bench": {
+"PTS": 173,
+"REB": 62,
+"AST": 19,
+"ST": 5,
+"BLK": 3,
+"TPM": 30,
+"TO": 15,
+"FGM": 56,
+"FGA": 159,
+"FTM": 31,
+"FTA": 41
+},
+"top": {
+"name": "Toumani Camara",
+"G": 4,
+"PTS": 78,
+"REB": 30,
+"AST": 8
+},
+"flip": null,
+"best": [
+7,
+2,
+0
+],
+"cats": {
+"PTS": [
+1,
+1
+],
+"REB": [
+1,
+1
+],
+"AST": [
+-1,
+-1
+],
+"ST": [
+-1,
+-1
+],
+"BLK": [
+1,
+1
+],
+"TPM": [
+-1,
+1
+],
+"TO": [
+1,
+1
+],
+"FGP": [
+1,
+1
+],
+"FTP": [
+1,
+1
+]
+}
+},
+{
+"week": 10,
+"teamId": "8ecr0cc6mv5skym1",
+"oppId": "1or2t6ygmv86btob",
+"gp": 24,
+"max": 24,
+"benchG": 8,
+"bench": {
+"PTS": 106,
+"REB": 71,
+"AST": 25,
+"ST": 3,
+"BLK": 5,
+"TPM": 6,
+"TO": 12,
+"FGM": 43,
+"FGA": 91,
+"FTM": 14,
+"FTA": 22
+},
+"top": {
+"name": "Yaxel Lendeborg",
+"G": 3,
+"PTS": 50,
+"REB": 25,
+"AST": 18
+},
+"flip": null,
+"best": [
+4,
+5,
+0
+],
+"cats": {
+"PTS": [
+-1,
+-1
+],
+"REB": [
+-1,
+-1
+],
+"AST": [
+1,
+1
+],
+"ST": [
+-1,
+-1
+],
+"BLK": [
+-1,
+-1
+],
+"TPM": [
+-1,
+-1
+],
+"TO": [
+1,
+1
+],
+"FGP": [
+-1,
+1
+],
+"FTP": [
+1,
+1
+]
+}
+}
 ]
 }
 }
